@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Estudo de Física</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .module-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .module-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .timeline h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-marker {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin-right: 20px;
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .timeline-content h3 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Plano de Estudo de Física</h1>
+            <p>Domina os conceitos fundamentais de Energia e Trabalho</p>
+        </header>
+
+        <div class="stats">
+            <h2>Resumo do Plano</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Módulos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Semanas</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">36</div>
+                    <div class="stat-label">Horas de Estudo</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="completion">0%</div>
+                    <div class="stat-label">Progresso</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modules-grid">
+            <div class="module-card" onclick="openModule(1)">
+                <h2>⚡ Módulo 1</h2>
+                <h3 style="color: #764ba2; margin-bottom: 15px;">Energia Cinética e Potencial</h3>
+                <p>Compreenda os conceitos fundamentais de energia cinética, energia potencial gravitacional e elástica. Aprenda como a energia é transformada e conservada em sistemas físicos.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress1" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="event.stopPropagation();">Explorar</button>
+            </div>
+
+            <div class="module-card" onclick="openModule(2)">
+                <h2>🔧 Módulo 2</h2>
+                <h3 style="color: #764ba2; margin-bottom: 15px;">Trabalho por Forças Constantes</h3>
+                <p>Estude o conceito de trabalho realizado por forças constantes. Aprenda a calcular trabalho, compreenda a relação entre força, deslocamento e ângulo.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress2" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="event.stopPropagation();">Explorar</button>
+            </div>
+
+            <div class="module-card" onclick="openModule(3)">
+                <h2>🚀 Módulo 3</h2>
+                <h3 style="color: #764ba2; margin-bottom: 15px;">Energia em Movimento de Translação</h3>
+                <p>Explore a energia em sistemas em movimento. Aprenda sobre o teorema do trabalho-energia, conservação de energia e dinâmica de corpos em translação.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress3" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="event.stopPropagation();">Explorar</button>
+            </div>
+
+            <div class="module-card" onclick="openModule(4)">
+                <h2>📝 Módulo 4</h2>
+                <h3 style="color: #764ba2; margin-bottom: 15px;">Exercícios de Aplicação e Preparação</h3>
+                <p>Consolide seus conhecimentos com exercícios práticos de diferentes níveis. Prepare-se para testes com problemas integrados e questões de escolha múltipla.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress4" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="event.stopPropagation();">Explorar</button>
+            </div>
+
+            <div class="module-card" onclick="openModule(5)">
+                <h2>✅ Módulo 5</h2>
+                <h3 style="color: #764ba2; margin-bottom: 15px;">Soluções e Respostas Completas</h3>
+                <p>Consulte todas as respostas e soluções detalhadas. Use para verificar suas respostas e compreender melhor.</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress5" style="width: 0%;"></div>
+                </div>
+                <button class="btn" onclick="event.stopPropagation();">Explorar</button>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h2>📅 Cronograma de Estudo (12 Semanas)</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>Semanas 1-4: Energia Cinética e Potencial</h3>
+                    <p>Introdução aos conceitos de energia. Definições, fórmulas e aplicações práticas. Exercícios progressivos.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>Semanas 5-8: Trabalho por Forças Constantes</h3>
+                    <p>Cálculo de trabalho, potência e energia. Resolução de problemas complexos envolvendo múltiplas forças.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <h3>Semanas 9-12: Energia em Movimento de Translação</h3>
+                    <p>Integração de conceitos. Teorema do trabalho-energia. Conservação de energia em sistemas complexos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carregar progresso do localStorage
+        function loadProgress() {
+            for (let i = 1; i <= 5; i++) {
+                const progress = localStorage.getItem(`module${i}Progress`) || 0;
+                document.getElementById(`progress${i}`).style.width = progress + '%';
+            }
+            updateCompletion();
+        }
+
+        // Atualizar progresso geral
+        function updateCompletion() {
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                total += parseInt(localStorage.getItem(`module${i}Progress`) || 0);
+            }
+            const avg = Math.round(total / 5);
+            document.getElementById('completion').textContent = avg + '%';
+        }
+
+        // Abrir módulo
+        function openModule(moduleNum) {
+            window.location.href = `module${moduleNum}.html`;
+        }
+
+        // Inicializar
+        loadProgress();
+    </script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 - Teorema da Energia Cinética</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .exercise {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .exercise h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .exercise-solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .exercise-solution h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .checklist h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0f4ff;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Módulo 3: Teorema da Energia Cinética</h1>
+            <p>Integre os conceitos de trabalho e energia em sistemas dinâmicos</p>
+            <div class="nav-buttons">
+                <a href="module2.html" class="btn btn-secondary">← Módulo Anterior</a>
+                <a href="index.html" class="btn btn-primary">Voltar ao Início</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>1. Teorema da Energia Cinética</h2>
+            <p>O teorema da energia cinética estabelece uma relação fundamental entre o trabalho realizado sobre um corpo e a variação da sua energia cinética. Este é um dos princípios mais importantes da Mecânica e permite resolver problemas complexos de movimento de forma elegante.</p>
+
+            <div class="formula">
+                <strong>Teorema da Energia Cinética:</strong><br>
+                W_total = ΔEc = Ec_final - Ec_inicial<br>
+                W_total = (1/2)m·v_f² - (1/2)m·v_i²<br><br>
+                Onde:<br>
+                • W_total = Trabalho total realizado (J)<br>
+                • ΔEc = Variação da energia cinética (J)<br>
+                • m = Massa do corpo (kg)<br>
+                • v_f = Velocidade final (m/s)<br>
+                • v_i = Velocidade inicial (m/s)
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="teorema_trabalho_energia.png" alt="Diagrama do Teorema Trabalho-Energia" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Teorema da Energia Cinética: o trabalho realizado iguala a variação de energia cinética.</p>
+            </div>
+
+            <p><strong>Interpretação do Teorema:</strong></p>
+            <ul>
+                <li>Se W_total > 0: A energia cinética aumenta (o corpo acelera)</li>
+                <li>Se W_total < 0: A energia cinética diminui (o corpo desacelera)</li>
+                <li>Se W_total = 0: A energia cinética não varia (movimento uniforme)</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>💡 Importância do Teorema:</h4>
+                <p>O teorema da energia cinética é fundamental porque relaciona diretamente o trabalho realizado com a mudança no estado de movimento de um corpo. Permite resolver problemas sem necessidade de conhecer todos os detalhes das forças envolvidas, apenas o trabalho total.</p>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 1: Aplicação do Teorema Energia Cinética</h4>
+                <p>Um carro de 1200 kg acelera de 0 m/s para 20 m/s. Qual é o trabalho realizado pelas forças resultantes?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Ec_inicial = (1/2) × 1200 × 0² = 0 J<br>
+                    Ec_final = (1/2) × 1200 × 20² = 600 × 400 = 240,000 J<br>
+                    W_total = ΔEc = 240,000 - 0 = 240,000 J = 240 kJ</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 2: Encontrar velocidade final usando o teorema</h4>
+                <p>Um objeto de 5 kg move-se inicialmente a 10 m/s. Uma força realiza um trabalho de 300 J sobre o objeto. Qual é a velocidade final?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Ec_inicial = (1/2) × 5 × 10² = 2,5 × 100 = 250 J<br>
+                    W_total = ΔEc<br>
+                    300 = Ec_final - 250<br>
+                    Ec_final = 550 J<br>
+                    (1/2) × 5 × v_f² = 550<br>
+                    2,5 × v_f² = 550<br>
+                    v_f² = 220<br>
+                    v_f ≈ 14,8 m/s</p>
+                </div>
+            </div>
+
+            <h2>2. Forças Conservativas e Não-Conservativas</h2>
+            <p>As forças podem ser classificadas em dois tipos, dependendo de como o trabalho que realizam varia com o caminho percorrido.</p>
+
+            <h3>Forças Conservativas</h3>
+            <p>Uma força é <strong>conservativa</strong> quando o trabalho que realiza depende apenas das posições inicial e final, não dependendo do caminho percorrido.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>O trabalho é independente do caminho</li>
+                <li>O trabalho numa trajetória fechada é zero</li>
+                <li>Pode ser associada uma energia potencial</li>
+                <li>Exemplos: força gravitacional, força elástica, força elétrica</li>
+            </ul>
+
+            <div class="formula">
+                <strong>Propriedade das Forças Conservativas:</strong><br>
+                W_conservativa = -ΔEp = -(Ep_final - Ep_inicial)<br>
+                W_conservativa = Ep_inicial - Ep_final
+            </div>
+
+            <h3>Forças Não-Conservativas</h3>
+            <p>Uma força é <strong>não-conservativa</strong> quando o trabalho que realiza depende do caminho percorrido.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>O trabalho depende do caminho</li>
+                <li>O trabalho numa trajetória fechada não é zero</li>
+                <li>Não pode ser associada uma energia potencial</li>
+                <li>Exemplos: força de atrito, resistência do ar, força de tensão</li>
+            </ul>
+
+            <div class="info-box">
+                <h4>📌 Diferença Prática:</h4>
+                <p><strong>Força conservativa (gravidade):</strong> O trabalho para levantar um objeto é o mesmo, independentemente se sobe em linha reta ou em ziguezague.<br><br>
+                <strong>Força não-conservativa (atrito):</strong> O trabalho do atrito é maior se o caminho for mais longo, mesmo que os pontos inicial e final sejam os mesmos.</p>
+            </div>
+
+            <h2>3. Trabalho do Peso e Variação da Energia Potencial Gravitacional</h2>
+            <p>O peso é uma força conservativa. O trabalho realizado pelo peso está diretamente relacionado com a variação da energia potencial gravitacional.</p>
+
+            <div class="formula">
+                <strong>Trabalho do Peso:</strong><br>
+                W_peso = m × g × h_i - m × g × h_f<br>
+                W_peso = m × g × Δh (onde Δh = h_i - h_f)<br><br>
+                Relação com Energia Potencial:<br>
+                W_peso = -ΔEp = -(Ep_f - Ep_i)<br>
+                W_peso = Ep_i - Ep_f
+            </div>
+
+            <p><strong>Interpretação:</strong></p>
+            <ul>
+                <li>Quando um objeto cai (h diminui): W_peso > 0 (trabalho positivo)</li>
+                <li>Quando um objeto sobe (h aumenta): W_peso < 0 (trabalho negativo)</li>
+                <li>O trabalho do peso é sempre igual ao negativo da variação da energia potencial</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>📌 Exercício 3: Trabalho do peso</h4>
+                <p>Um objeto de 2 kg é levantado do solo até uma altura de 3 m. Qual é o trabalho realizado pelo peso? (g = 10 m/s²)</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W_peso = m × g × (h_i - h_f)<br>
+                    W_peso = 2 × 10 × (0 - 3)<br>
+                    W_peso = 20 × (-3)<br>
+                    W_peso = -60 J</p>
+                    <p>O trabalho é negativo porque o peso atua para baixo enquanto o objeto sobe.</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 4: Relação entre trabalho do peso e energia potencial</h4>
+                <p>Um objeto cai de uma altura de 5 m para uma altura de 2 m. Sua massa é 3 kg. Qual é a variação da energia potencial gravitacional e o trabalho realizado pelo peso? (g = 10 m/s²)</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Ep_inicial = m × g × h_i = 3 × 10 × 5 = 150 J<br>
+                    Ep_final = m × g × h_f = 3 × 10 × 2 = 60 J<br>
+                    ΔEp = Ep_final - Ep_inicial = 60 - 150 = -90 J<br><br>
+                    W_peso = -ΔEp = -(-90) = 90 J<br><br>
+                    Verificação: W_peso = m × g × (h_i - h_f) = 3 × 10 × (5 - 2) = 30 × 3 = 90 J ✓</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 5: Problema integrado com múltiplos conceitos</h4>
+                <p>Um bloco de 4 kg é lançado verticalmente para cima com velocidade inicial de 15 m/s. Desprezando a resistência do ar, determine:
+                <br>a) A altura máxima atingida
+                <br>b) O trabalho realizado pelo peso até atingir a altura máxima
+                <br>c) A variação da energia cinética
+                <br>(g = 10 m/s²)</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Altura máxima:</strong><br>
+                    Na altura máxima, v = 0<br>
+                    v² = v₀² - 2gh<br>
+                    0 = 15² - 2 × 10 × h<br>
+                    0 = 225 - 20h<br>
+                    h = 11,25 m<br><br>
+                    
+                    <strong>b) Trabalho do peso:</strong><br>
+                    W_peso = m × g × (h_i - h_f) = 4 × 10 × (0 - 11,25) = -450 J<br><br>
+                    
+                    <strong>c) Variação da energia cinética:</strong><br>
+                    Ec_inicial = (1/2) × 4 × 15² = 2 × 225 = 450 J<br>
+                    Ec_final = (1/2) × 4 × 0² = 0 J<br>
+                    ΔEc = 0 - 450 = -450 J<br><br>
+                    
+                    Verificação: W_total = ΔEc<br>
+                    -450 = -450 ✓</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h2>✓ Checklist de Aprendizagem - Módulo 3</h2>
+            
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo o Teorema da Energia Cinética</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo aplicar o Teorema em problemas</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo forças conservativas</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo forças não-conservativas</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular trabalho do peso</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo a relação entre trabalho do peso e variação de energia potencial</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo resolver problemas complexos integrando todos os conceitos</label>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📊 Progresso do Módulo</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Completo</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '% Completo';
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            localStorage.setItem('module3Progress', percentage);
+        }
+
+        // Carregar progresso ao abrir a página
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('module3Progress') || 0;
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            
+            // Restaurar checkboxes marcadas
+            const checkedCount = Math.round((parseInt(saved) / 100) * checkboxes.length);
+            for (let i = 0; i < checkedCount; i++) {
+                if (checkboxes[i]) {
+                    checkboxes[i].checked = true;
+                    checkboxes[i].parentElement.classList.add('completed');
+                }
+            }
+            
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

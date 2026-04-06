@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 2 - Trabalho</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .exercise {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .exercise h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .exercise-solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .exercise-solution h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .checklist h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0f4ff;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .graph-info {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Módulo 2: Trabalho</h1>
+            <p>Aprenda a calcular e compreender o trabalho realizado por forças</p>
+            <div class="nav-buttons">
+                <a href="module1.html" class="btn btn-secondary">← Módulo Anterior</a>
+                <a href="module3.html" class="btn btn-primary">Próximo Módulo →</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>1. Conceito de Trabalho</h2>
+            <p>Na Física, <strong>trabalho</strong> é definido como o produto da força aplicada a um corpo pela distância percorrida na direção dessa força. O trabalho é uma grandeza escalar que mede a transferência de energia de um corpo para outro.</p>
+            <p>É importante notar que o trabalho só é realizado quando existe uma componente da força na direção do deslocamento. Se a força for perpendicular ao deslocamento, o trabalho realizado é zero.</p>
+            <p><strong>Unidade:</strong> Joule (J) no Sistema Internacional</p>
+
+            <h2>2. Trabalho Realizado por uma Força Constante</h2>
+            <p>Quando uma força constante atua sobre um corpo que se desloca, o trabalho é calculado considerando o ângulo entre a força e o deslocamento.</p>
+            
+            <div class="formula">
+                <strong>Trabalho realizado por uma força constante:</strong><br>
+                W = F × d × cos(θ)<br><br>
+                Onde:<br>
+                • W = Trabalho (Joules - J)<br>
+                • F = Módulo da força (Newtons - N)<br>
+                • d = Deslocamento (metros - m)<br>
+                • θ = Ângulo entre a força e o deslocamento
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 1: Trabalho com força na mesma direção</h4>
+                <p>Um homem puxa uma caixa com uma força de 100 N numa distância de 5 m, na mesma direção do movimento (θ = 0°). Qual é o trabalho realizado?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W = F × d × cos(θ)<br>
+                    W = 100 × 5 × cos(0°)<br>
+                    W = 100 × 5 × 1<br>
+                    W = 500 J</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="trabalho_positivo.png" alt="Diagrama de trabalho positivo" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Trabalho positivo quando força e deslocamento estão na mesma direção.</p>
+            </div>
+
+            <h2>3. Trabalho Potente</h2>
+            <p>O trabalho é <strong>potente</strong> (ou positivo) quando a força tem uma componente na mesma direção do deslocamento. Neste caso, a força favorece o movimento e transfere energia para o corpo.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>W > 0 (trabalho positivo)</li>
+                <li>0° ≤ θ < 90°</li>
+                <li>A força aumenta a energia cinética do corpo</li>
+                <li>Exemplos: empurrar um carro para a frente, puxar um trenó</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>📌 Exercício 2: Trabalho potente com ângulo</h4>
+                <p>Uma pessoa puxa uma mala com uma força de 80 N, fazendo um ângulo de 30° com a horizontal. A mala se desloca 10 m horizontalmente. Qual é o trabalho realizado?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W = F × d × cos(θ)<br>
+                    W = 80 × 10 × cos(30°)<br>
+                    W = 80 × 10 × 0,866<br>
+                    W ≈ 692,8 J (trabalho potente)</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="trabalho_nulo.png" alt="Diagrama de trabalho nulo" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Trabalho nulo quando força e deslocamento são perpendiculares.</p>
+            </div>
+
+            <h2>4. Trabalho Resistente</h2>
+            <p>O trabalho é <strong>resistente</strong> (ou negativo) quando a força atua contra o movimento. Neste caso, a força reduz a energia cinética do corpo.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>W < 0 (trabalho negativo)</li>
+                <li>90° < θ ≤ 180°</li>
+                <li>A força diminui a energia cinética do corpo</li>
+                <li>Exemplos: atrito, resistência do ar, travagem</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>📌 Exercício 3: Trabalho resistente (atrito)</h4>
+                <p>Um bloco desliza sobre uma superfície com atrito. A força de atrito é de 50 N e o bloco se desloca 8 m. Qual é o trabalho realizado pela força de atrito?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W = F × d × cos(θ)<br>
+                    W = 50 × 8 × cos(180°)<br>
+                    W = 50 × 8 × (-1)<br>
+                    W = -400 J (trabalho resistente)</p>
+                    <p>O trabalho é negativo porque a força de atrito se opõe ao movimento.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="trabalho_negativo.png" alt="Diagrama de trabalho negativo" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Trabalho negativo quando força e deslocamento estão em direções opostas (atrito).</p>
+            </div>
+
+            <h2>5. Trabalho Nulo</h2>
+            <p>O trabalho é <strong>nulo</strong> quando a força é perpendicular ao deslocamento. Neste caso, não há transferência de energia na direção do movimento.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>W = 0 (trabalho nulo)</li>
+                <li>θ = 90° (ou 270°)</li>
+                <li>A força não afeta a energia cinética do corpo</li>
+                <li>Exemplo: força normal (perpendicular ao movimento horizontal)</li>
+            </ul>
+
+            <div class="exercise">
+                <h4>📌 Exercício 4: Trabalho nulo</h4>
+                <p>Uma pessoa carrega uma caixa horizontalmente com uma força vertical (peso) de 100 N e desloca-se 5 m. Qual é o trabalho realizado pela força peso?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W = F × d × cos(θ)<br>
+                    W = 100 × 5 × cos(90°)<br>
+                    W = 100 × 5 × 0<br>
+                    W = 0 J (trabalho nulo)</p>
+                    <p>A força peso é perpendicular ao deslocamento horizontal, portanto não realiza trabalho.</p>
+                </div>
+            </div>
+
+            <h2>6. Força Eficaz</h2>
+            <p>A força eficaz é a componente da força que atua na direção do deslocamento. É esta componente que realmente realiza trabalho.</p>
+
+            <div class="formula">
+                <strong>Força Eficaz:</strong><br>
+                F_eficaz = F × cos(θ)<br><br>
+                Portanto:<br>
+                W = F_eficaz × d
+            </div>
+
+            <p>A força eficaz é importante porque nos permite compreender qual a parte da força que contribui para o trabalho realizado.</p>
+
+            <h2>7. Trabalho Realizado pela Resultante das Forças</h2>
+            <p>Quando várias forças atuam sobre um corpo, o trabalho total é a soma dos trabalhos realizados por cada força individualmente. Alternativamente, pode-se calcular o trabalho da força resultante.</p>
+
+            <div class="formula">
+                <strong>Trabalho Total:</strong><br>
+                W_total = W₁ + W₂ + W₃ + ... + Wₙ<br><br>
+                Ou: W_total = F_resultante × d × cos(θ_resultante)
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 5: Trabalho com múltiplas forças</h4>
+                <p>Um bloco é puxado por duas forças: F₁ = 60 N (na direção do movimento) e F₂ = 20 N (oposta ao movimento). O deslocamento é de 10 m. Qual é o trabalho total?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>W₁ = 60 × 10 × cos(0°) = 600 J<br>
+                    W₂ = 20 × 10 × cos(180°) = -200 J<br>
+                    W_total = W₁ + W₂ = 600 - 200 = 400 J</p>
+                    <p>Ou: F_resultante = 60 - 20 = 40 N<br>
+                    W_total = 40 × 10 = 400 J</p>
+                </div>
+            </div>
+
+            <h2>8. Gráficos Força-Deslocamento e Trabalho de uma Força</h2>
+            <p>O gráfico força-deslocamento (F vs d) é uma ferramenta útil para visualizar o trabalho realizado. A área sob a curva do gráfico representa o trabalho realizado.</p>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="grafico_forca_deslocamento.png" alt="Gráfico força-deslocamento" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Gráfico força-deslocamento: o trabalho é a área sob a curva.</p>
+            </div>
+
+            <div class="graph-info">
+                <h4>📊 Interpretação de Gráficos F vs d:</h4>
+                <ul>
+                    <li><strong>Força constante:</strong> O gráfico é uma linha horizontal. A área é um retângulo: W = F × d</li>
+                    <li><strong>Força variável:</strong> O gráfico é uma curva. A área sob a curva representa o trabalho total</li>
+                    <li><strong>Força acima do eixo (positiva):</strong> Trabalho potente (positivo)</li>
+                    <li><strong>Força abaixo do eixo (negativa):</strong> Trabalho resistente (negativo)</li>
+                </ul>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 6: Trabalho a partir de gráfico</h4>
+                <p>Um gráfico F vs d mostra uma força constante de 50 N atuando sobre um corpo que se desloca 6 m. Qual é o trabalho realizado?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>A área sob o gráfico é um retângulo:<br>
+                    W = F × d = 50 × 6 = 300 J</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h2>✓ Checklist de Aprendizagem - Módulo 2</h2>
+            
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo o conceito de trabalho</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular trabalho com força constante</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo trabalho potente</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo trabalho resistente</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo trabalho nulo</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo o conceito de força eficaz</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular trabalho com múltiplas forças</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo interpretar gráficos força-deslocamento</label>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📊 Progresso do Módulo</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Completo</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '% Completo';
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            localStorage.setItem('module2Progress', percentage);
+        }
+
+        // Carregar progresso ao abrir a página
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('module2Progress') || 0;
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            
+            // Restaurar checkboxes marcadas
+            const checkedCount = Math.round((parseInt(saved) / 100) * checkboxes.length);
+            for (let i = 0; i < checkedCount; i++) {
+                if (checkboxes[i]) {
+                    checkboxes[i].checked = true;
+                    checkboxes[i].parentElement.classList.add('completed');
+                }
+            }
+            
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

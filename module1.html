@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Energia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .formula {
+            background: #f5f5f5;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .exercise {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .exercise h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .exercise-solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .exercise-solution h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .checklist h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0f4ff;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Módulo 1: Energia</h1>
+            <p>Compreenda os conceitos fundamentais de energia em sistemas físicos</p>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-secondary">← Voltar</a>
+                <a href="module2.html" class="btn btn-primary">Próximo Módulo →</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>1. O que é a Energia</h2>
+            <p>A energia é uma grandeza fundamental na Física que representa a capacidade de um sistema realizar trabalho ou produzir mudanças. É uma propriedade que pode ser transferida entre corpos ou transformada de uma forma para outra, mas nunca criada ou destruída (Princípio da Conservação da Energia).</p>
+            <p><strong>Características principais da energia:</strong></p>
+            <ul>
+                <li>É uma grandeza escalar (tem apenas magnitude)</li>
+                <li>Unidade: Joule (J) no Sistema Internacional</li>
+                <li>Pode existir em várias formas (cinética, potencial, térmica, etc.)</li>
+                <li>Pode ser transferida e transformada entre diferentes formas</li>
+            </ul>
+
+            <h2>2. Energia Cinética</h2>
+            <p>A energia cinética é a energia associada ao movimento de um corpo. Qualquer objeto em movimento possui energia cinética que depende da sua massa e da velocidade ao quadrado.</p>
+            
+            <div class="formula">
+                <strong>Fórmula da Energia Cinética:</strong><br>
+                Ec = (1/2) × m × v²<br><br>
+                Onde:<br>
+                • Ec = Energia Cinética (Joules - J)<br>
+                • m = Massa do corpo (quilogramas - kg)<br>
+                • v = Velocidade do corpo (metros por segundo - m/s)
+            </div>
+
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>É sempre positiva ou nula (nunca negativa)</li>
+                <li>Depende do quadrado da velocidade</li>
+                <li>Aumenta com a massa e com a velocidade</li>
+                <li>Um corpo em repouso tem energia cinética nula</li>
+            </ul>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="energia_cinetica.png" alt="Diagrama de energia cinética" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Energia cinética de um objeto em movimento.</p>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 1: Cálculo de Energia Cinética</h4>
+                <p>Um carro com massa de 1200 kg move-se a uma velocidade de 25 m/s. Qual é a sua energia cinética?</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Ec = (1/2) × 1200 × 25²<br>
+                    Ec = (1/2) × 1200 × 625<br>
+                    Ec = 600 × 625<br>
+                    Ec = 375,000 J = 375 kJ</p>
+                </div>
+            </div>
+
+            <h2>3. Energia Potencial</h2>
+            <p>A energia potencial é a energia armazenada em um corpo devido à sua posição ou configuração. Depende da posição do corpo em relação a um ponto de referência e das forças que atuam sobre ele.</p>
+
+            <h2>4. Energia Potencial Gravitacional</h2>
+            <p>A energia potencial gravitacional é a energia armazenada em um corpo devido à sua altura em relação a um ponto de referência (geralmente o solo). Depende da massa, da altura e da aceleração da gravidade.</p>
+
+            <div class="formula">
+                <strong>Fórmula da Energia Potencial Gravitacional:</strong><br>
+                Epg = m × g × h<br><br>
+                Onde:<br>
+                • Epg = Energia Potencial Gravitacional (Joules - J)<br>
+                • m = Massa do corpo (quilogramas - kg)<br>
+                • g = Aceleração da gravidade (≈ 9,8 m/s² ou 10 m/s²)<br>
+                • h = Altura em relação ao ponto de referência (metros - m)
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="energia_potencial_grav.png" alt="Diagrama de energia potencial gravitacional" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Energia potencial gravitacional de um objeto em altura.</p>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 2: Cálculo de Energia Potencial Gravitacional</h4>
+                <p>Um livro com massa de 2 kg está numa prateleira a uma altura de 1,5 m do solo. Qual é a sua energia potencial gravitacional? (Considere g = 10 m/s²)</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Epg = m × g × h<br>
+                    Epg = 2 × 10 × 1,5<br>
+                    Epg = 30 J</p>
+                </div>
+            </div>
+
+            <h2>5. Energia Potencial Elétrica</h2>
+            <p>A energia potencial elétrica é a energia armazenada em um sistema de cargas elétricas devido às suas posições relativas. Depende das cargas e da distância entre elas. Este conceito é importante em eletrostática.</p>
+            
+            <p><strong>Características principais:</strong></p>
+            <ul>
+                <li>Está associada à interação entre cargas elétricas</li>
+                <li>Depende da posição relativa das cargas</li>
+                <li>Pode ser positiva ou negativa</li>
+                <li>Unidade: Joule (J)</li>
+            </ul>
+
+            <h3>Casos de Interação entre Cargas</h3>
+            <p>A energia potencial elétrica varia consoante o tipo de cargas e a sua distância:</p>
+            
+
+
+            <p><strong>Casos especiais:</strong></p>
+            <ul>
+                <li><strong>Cargas do mesmo sinal (ambas + ou ambas -):</strong> Epe > 0 (positiva). As cargas repelem-se. Aumenta com a aproximação.</li>
+                <li><strong>Cargas de sinais opostos (+ e -):</strong> Epe < 0 (negativa). As cargas atraem-se. Diminui (fica mais negativa) com a aproximação.</li>
+                <li><strong>No caso de atração:</strong> Uma possível estrutura relativa entre si supõe menor energia (mais negativa)</li>
+                <li><strong>No caso de repulsão:</strong> Uma possível estrutura relativa entre si supõe maior energia (mais positiva)</li>
+            </ul>
+
+
+
+            <h2>6. Energia Potencial Elástica</h2>
+            <p>A energia potencial elástica é a energia armazenada em corpos deformáveis (como molas) quando são comprimidos ou esticados. Quando uma mola é deformada, armazena energia que pode ser libertada quando retorna à sua posição original.</p>
+
+            <p><strong>Características principais:</strong></p>
+            <ul>
+                <li>Está associada à deformação de corpos elásticos</li>
+                <li>É máxima quando a deformação é máxima</li>
+                <li>É nula quando a mola está na sua posição de equilíbrio (sem deformação)</li>
+                <li>Depende da constante elástica (k) e da deformação (x)</li>
+                <li>É proporcional ao quadrado da deformação</li>
+            </ul>
+
+            <h3>Mola Comprimida</h3>
+            <p>Quando uma mola é comprimida, o seu comprimento diminui em relação ao comprimento natural. A energia potencial elástica é armazenada e pode ser libertada quando a mola é solta, impulsionando o objeto.</p>
+
+            <h3>Mola Esticada</h3>
+            <p>Quando uma mola é esticada, o seu comprimento aumenta em relação ao comprimento natural. Tal como na compressão, a energia potencial elástica é armazenada e pode ser libertada quando a mola retorna à sua posição original.</p>
+
+
+
+            <p><strong>Interpretação da constante elástica (k):</strong></p>
+            <ul>
+                <li>k elevado = mola rígida (difícil de deformar, armazena muita energia)</li>
+                <li>k baixo = mola mole (fácil de deformar, armazena pouca energia)</li>
+            </ul>
+
+
+
+            <h2>7. Energia Mecânica</h2>
+            <p>A energia mecânica é a soma da energia cinética e da energia potencial de um sistema. Em sistemas isolados (sem forças dissipativas), a energia mecânica total é conservada.</p>
+
+            <div class="formula">
+                <strong>Energia Mecânica:</strong><br>
+                Em = Ec + Ep<br>
+                Em = Ec + Epg + Epe<br><br>
+                Onde:<br>
+                • Em = Energia Mecânica Total<br>
+                • Ec = Energia Cinética<br>
+                • Ep = Energia Potencial (gravitacional + elástica)
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="energia_mecanica.png" alt="Diagrama de conservação de energia mecânica" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Conservação de energia mecânica: transformação entre energia cinética e potencial.</p>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Exercício 4: Cálculo de Energia Mecânica</h4>
+                <p>Uma bola de 0,5 kg está a uma altura de 2 m do solo e move-se com velocidade de 4 m/s. Qual é a sua energia mecânica total? (g = 10 m/s²)</p>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p>Ec = (1/2) × 0,5 × 4² = 0,25 × 16 = 4 J<br>
+                    Epg = 0,5 × 10 × 2 = 10 J<br>
+                    Em = Ec + Epg = 4 + 10 = 14 J</p>
+                </div>
+            </div>
+
+            <h2>8. Energia Interna</h2>
+            <p>A energia interna de um sistema é a soma de todas as energias das partículas que o constituem (átomos e moléculas). Inclui energia cinética das partículas (movimento térmico) e energia potencial das interações entre elas.</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>Relacionada com a temperatura do sistema</li>
+                <li>Aumenta quando a temperatura aumenta</li>
+                <li>Pode ser transferida entre sistemas na forma de calor</li>
+                <li>É uma propriedade do estado do sistema</li>
+            </ul>
+
+            <h2>9. Sistema Mecânico</h2>
+            <p>Um sistema mecânico é um conjunto de corpos ou partículas que estudamos como uma unidade. Pode ser:</p>
+            <ul>
+                <li><strong>Sistema isolado:</strong> Não há troca de energia com o exterior (energia mecânica conserva-se)</li>
+                <li><strong>Sistema não isolado:</strong> Há troca de energia com o exterior (atrito, resistência do ar, etc.)</li>
+            </ul>
+            <p>Na análise de sistemas mecânicos, é importante identificar as forças internas (entre os corpos do sistema) e as forças externas (do exterior).</p>
+
+            <h2>10. Centro de Massa</h2>
+            <p>O <strong>centro de massa</strong> (CM) de um sistema mecânico é um ponto especial onde se considera concentrada toda a massa do sistema para efeitos de análise de movimento. É um conceito fundamental para compreender o movimento de translação de corpos rígidos.</p>
+            
+            <h3>Definição e Conceito</h3>
+            <p>Quando estudamos o <strong>movimento de translação de um corpo rígido</strong> (sólido indeformável), desprezando eventuais rotações e/ou o movimento de uma parte do corpo em relação à outra, podemos considerar o corpo como se fosse um ponto ou uma partícula com a massa do corpo. Esse ponto é designado por <strong>centro de massa do sistema</strong> – modelo do centro de massa ou da partícula material.</p>
+            
+            <p>O <strong>centro de massa (CM) de um sistema mecânico</strong> que possui apenas movimento de translação é, portanto, um ponto que se desloca como se possuísse <strong>massa igual à do sistema</strong> e como se <strong>todas as forças que atuam no sistema estivessem nele aplicadas</strong>.</p>
+            
+            <h3>Características Principais</h3>
+            <ul>
+                <li>É o ponto onde se considera concentrada toda a massa do sistema</li>
+                <li>Todas as forças externas que atuam no sistema podem ser consideradas como aplicadas no centro de massa</li>
+                <li>Para um corpo homogéneo e simétrico, coincide com o seu centro geométrico</li>
+                <li>O movimento do centro de massa representa o movimento global do sistema</li>
+                <li>Simplifica a análise de sistemas complexos reduzindo-os a uma partícula material</li>
+            </ul>
+            
+            <h3>Aplicação Prática</h3>
+            <p>Na análise de um bloco rígido em movimento de translação sobre uma superfície horizontal:</p>
+            <ul>
+                <li>A força aplicada (F) atua no centro do corpo</li>
+                <li>O peso (P) atua no centro de massa</li>
+                <li>A reação normal (N) atua na base do corpo</li>
+                <li>Para fins de análise de movimento, o bloco pode ser representado como um ponto (o seu centro de massa) com todas as forças aplicadas nesse ponto</li>
+            </ul>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="bloco_forcas.png" alt="Diagrama de bloco rígido com forças e centro de massa" style="max-width: 100%; height: auto; border-radius: 5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <p style="font-size: 0.9em; color: #666; margin-top: 10px;"><strong>Figura:</strong> Bloco rígido em movimento de translação com forças atuando e centro de massa (CM) marcado.</p>
+            </div>
+            
+            <h3>Modelo do Centro de Massa</h3>
+            <p>O <strong>centro de massa de um sistema mecânico, apenas com movimento de translação, é o ponto onde se considera concentrada toda a massa do sistema e onde são aplicadas todas as forças que nele atuam</strong>. Este modelo permite:</p>
+            <ul>
+                <li>Simplificar a análise de corpos complexos</li>
+                <li>Aplicar as leis de Newton de forma direta</li>
+                <li>Calcular a aceleração do sistema como um todo</li>
+                <li>Compreender o movimento global sem considerar rotações</li>
+            </ul>
+        </div>
+
+        <div class="checklist">
+            <h2>✓ Checklist de Aprendizagem - Módulo 1</h2>
+            
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo o conceito de energia</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular energia cinética</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo energia potencial gravitacional</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular energia potencial gravitacional</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo energia potencial elástica</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular energia potencial elástica</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo energia mecânica e sua conservação</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo energia interna</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo o conceito de sistema mecânico</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo calcular o centro de massa</label>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📊 Progresso do Módulo</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Completo</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            const checkbox = element.querySelector('input');
+            checkbox.checked = !checkbox.checked;
+            element.classList.toggle('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = percentage + '% Completo';
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            localStorage.setItem('module1Progress', percentage);
+        }
+
+        // Carregar progresso ao abrir a página
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('module1Progress') || 0;
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            
+            // Restaurar checkboxes marcadas
+            const checkedCount = Math.round((parseInt(saved) / 100) * checkboxes.length);
+            for (let i = 0; i < checkedCount; i++) {
+                if (checkboxes[i]) {
+                    checkboxes[i].checked = true;
+                    checkboxes[i].parentElement.classList.add('completed');
+                }
+            }
+            
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

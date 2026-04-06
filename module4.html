@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Exercícios de Aplicação e Preparação</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .content h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .content h2:first-child {
+            margin-top: 0;
+        }
+
+        .content h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .exercise {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .exercise h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .exercise-solution {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .exercise-solution.show {
+            display: block;
+        }
+
+        .toggle-solution {
+            background: #28a745;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-solution:hover {
+            background: #218838;
+        }
+
+        .exercise-solution h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .difficulty-easy {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty-hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .checklist {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .checklist h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item:hover {
+            background: #f0f4ff;
+        }
+
+        .checklist-item input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #999;
+        }
+
+        .progress-section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        ul {
+            margin-left: 20px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Módulo 4: Exercícios de Aplicação e Preparação</h1>
+            <p>Consolide seus conhecimentos com exercícios práticos e de preparação para testes</p>
+            <div class="nav-buttons">
+                <a href="module3.html" class="btn btn-secondary">← Módulo Anterior</a>
+                <a href="index.html" class="btn btn-primary">Voltar ao Início</a>
+            </div>
+        </header>
+
+        <div class="content">
+            <h2>Exercícios de Aplicação Prática</h2>
+            <p>Estes exercícios aplicam os conceitos dos módulos anteriores a situações reais e práticas. Tente resolver cada um antes de ver a solução!</p>
+
+            <h3>Nível Fácil</h3>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-easy">Fácil</span>
+                <h4>📌 Exercício 1: Cálculo de Energia em Movimento</h4>
+                <p>Uma bola de 0,5 kg é lançada verticalmente para cima com uma velocidade inicial de 20 m/s. Calcule:</p>
+                <ul>
+                    <li>a) A energia cinética inicial</li>
+                    <li>b) A altura máxima atingida (usando conservação de energia)</li>
+                    <li>c) A energia potencial gravitacional no ponto mais alto</li>
+                </ul>
+                <p><strong>Dados:</strong> g = 10 m/s²</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Energia cinética inicial:</strong><br>
+                    Ec = (1/2) × m × v²<br>
+                    Ec = (1/2) × 0,5 × 20²<br>
+                    Ec = 0,25 × 400<br>
+                    Ec = 100 J</p>
+                    
+                    <p><strong>b) Altura máxima (conservação de energia):</strong><br>
+                    No ponto mais alto, toda a energia cinética se converte em potencial:<br>
+                    Ec_inicial = Ep_máxima<br>
+                    100 = m × g × h<br>
+                    100 = 0,5 × 10 × h<br>
+                    100 = 5h<br>
+                    h = 20 m</p>
+                    
+                    <p><strong>c) Energia potencial no ponto mais alto:</strong><br>
+                    Ep = m × g × h<br>
+                    Ep = 0,5 × 10 × 20<br>
+                    Ep = 100 J</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-easy">Fácil</span>
+                <h4>📌 Exercício 2: Trabalho Realizado por Atrito</h4>
+                <p>Um caixa de 10 kg é puxada horizontalmente sobre uma superfície com atrito. A força de atrito é de 30 N e a caixa se desloca 5 m.</p>
+                <ul>
+                    <li>a) Qual é o trabalho realizado pela força de atrito?</li>
+                    <li>b) Qual é o trabalho realizado pela força aplicada (se a caixa se move com velocidade constante)?</li>
+                </ul>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Trabalho da força de atrito:</strong><br>
+                    W_atrito = F × d × cos(180°)<br>
+                    W_atrito = 30 × 5 × (-1)<br>
+                    W_atrito = -150 J (negativo porque se opõe ao movimento)</p>
+                    
+                    <p><strong>b) Trabalho da força aplicada:</strong><br>
+                    Como a velocidade é constante, a aceleração é zero.<br>
+                    Logo, F_aplicada = F_atrito = 30 N<br>
+                    W_aplicada = 30 × 5 × cos(0°)<br>
+                    W_aplicada = 30 × 5 × 1<br>
+                    W_aplicada = 150 J (positivo)</p>
+                </div>
+            </div>
+
+            <h3>Nível Médio</h3>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-medium">Médio</span>
+                <h4>📌 Exercício 3: Teorema da Energia Cinética</h4>
+                <p>Um carro de 1000 kg acelera de 0 a 30 m/s em uma distância de 100 m. Assumindo que a força de atrito é de 500 N, calcule:</p>
+                <ul>
+                    <li>a) A variação de energia cinética</li>
+                    <li>b) O trabalho total realizado</li>
+                    <li>c) A força aplicada pelo motor</li>
+                </ul>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Variação de energia cinética:</strong><br>
+                    ΔEc = Ec_final - Ec_inicial<br>
+                    ΔEc = (1/2) × 1000 × 30² - 0<br>
+                    ΔEc = 500 × 900<br>
+                    ΔEc = 450,000 J = 450 kJ</p>
+                    
+                    <p><strong>b) Trabalho total (pelo Teorema da Energia Cinética):</strong><br>
+                    W_total = ΔEc = 450,000 J</p>
+                    
+                    <p><strong>c) Força aplicada:</strong><br>
+                    W_total = W_motor + W_atrito<br>
+                    450,000 = W_motor - 500 × 100<br>
+                    450,000 = W_motor - 50,000<br>
+                    W_motor = 500,000 J<br>
+                    F_motor = W_motor / d = 500,000 / 100 = 5,000 N</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-medium">Médio</span>
+                <h4>📌 Exercício 4: Energia em Plano Inclinado</h4>
+                <p>Um bloco de 2 kg é colocado num plano inclinado a 30° e desliza 5 m até à base. Calcule:</p>
+                <ul>
+                    <li>a) O trabalho realizado pelo peso</li>
+                    <li>b) A altura do plano inclinado</li>
+                    <li>c) A energia potencial inicial</li>
+                </ul>
+                <p><strong>Dados:</strong> g = 10 m/s²</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Altura do plano inclinado:</strong><br>
+                    h = d × sin(30°)<br>
+                    h = 5 × 0,5<br>
+                    h = 2,5 m</p>
+                    
+                    <p><strong>b) Trabalho realizado pelo peso:</strong><br>
+                    W_peso = m × g × h<br>
+                    W_peso = 2 × 10 × 2,5<br>
+                    W_peso = 50 J</p>
+                    
+                    <p><strong>c) Energia potencial inicial:</strong><br>
+                    Ep = m × g × h<br>
+                    Ep = 2 × 10 × 2,5<br>
+                    Ep = 50 J</p>
+                </div>
+            </div>
+
+            <h3>Nível Difícil</h3>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-hard">Difícil</span>
+                <h4>📌 Exercício 5: Problema Integrado Complexo</h4>
+                <p>Um skatista de 60 kg desce uma rampa de 10 m de altura. No topo, tem uma velocidade de 2 m/s. Na base, tem uma velocidade de 12 m/s. Calcule:</p>
+                <ul>
+                    <li>a) A energia mecânica inicial</li>
+                    <li>b) A energia mecânica final</li>
+                    <li>c) A energia dissipada por atrito e resistência do ar</li>
+                    <li>d) A força média de atrito durante a descida</li>
+                </ul>
+                <p><strong>Dados:</strong> g = 10 m/s², comprimento da rampa = 20 m</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Energia mecânica inicial:</strong><br>
+                    Ec_i = (1/2) × 60 × 2² = 120 J<br>
+                    Ep_i = 60 × 10 × 10 = 6,000 J<br>
+                    Em_i = 120 + 6,000 = 6,120 J</p>
+                    
+                    <p><strong>b) Energia mecânica final:</strong><br>
+                    Ec_f = (1/2) × 60 × 12² = 4,320 J<br>
+                    Ep_f = 0 (na base)<br>
+                    Em_f = 4,320 J</p>
+                    
+                    <p><strong>c) Energia dissipada:</strong><br>
+                    E_dissipada = Em_i - Em_f<br>
+                    E_dissipada = 6,120 - 4,320<br>
+                    E_dissipada = 1,800 J</p>
+                    
+                    <p><strong>d) Força média de atrito:</strong><br>
+                    W_atrito = -E_dissipada = -1,800 J<br>
+                    F_atrito × d = 1,800<br>
+                    F_atrito × 20 = 1,800<br>
+                    F_atrito = 90 N</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <span class="difficulty difficulty-hard">Difícil</span>
+                <h4>📌 Exercício 6: Análise de Gráfico e Trabalho</h4>
+                <p>Um objeto é submetido a uma força que varia com a distância, conforme o gráfico abaixo. Calcule o trabalho total realizado nos primeiros 10 m.</p>
+                <p><strong>Descrição do gráfico:</strong></p>
+                <ul>
+                    <li>De 0 a 5 m: Força constante de 50 N</li>
+                    <li>De 5 a 10 m: Força diminui linearmente de 50 N para 0 N</li>
+                </ul>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>Trabalho de 0 a 5 m (retângulo):</strong><br>
+                    W₁ = F × d = 50 × 5 = 250 J</p>
+                    
+                    <p><strong>Trabalho de 5 a 10 m (triângulo):</strong><br>
+                    W₂ = (1/2) × base × altura<br>
+                    W₂ = (1/2) × 5 × 50<br>
+                    W₂ = 125 J</p>
+                    
+                    <p><strong>Trabalho total:</strong><br>
+                    W_total = W₁ + W₂<br>
+                    W_total = 250 + 125<br>
+                    W_total = 375 J</p>
+                </div>
+            </div>
+
+            <h2>Exercícios de Preparação para Testes</h2>
+            <p>Estes exercícios cobrem todos os tópicos dos módulos anteriores e preparam-no para avaliações.</p>
+
+            <div class="exercise">
+                <h4>📌 Teste 1: Questões de Escolha Múltipla</h4>
+                <p><strong>1. Qual é a unidade de energia cinética no Sistema Internacional?</strong><br>
+                a) Newton (N)<br>
+                b) Joule (J)<br>
+                c) Watt (W)<br>
+                d) Pascal (Pa)</p>
+
+                <p><strong>2. Se a força é perpendicular ao deslocamento, o trabalho é:</strong><br>
+                a) Positivo<br>
+                b) Negativo<br>
+                c) Nulo<br>
+                d) Indefinido</p>
+
+                <p><strong>3. O teorema da energia cinética estabelece que:</strong><br>
+                a) Ec = Ep<br>
+                b) W_total = ΔEc<br>
+                c) Em = constante sempre<br>
+                d) W = F × d sempre</p>
+
+                <p><strong>4. A energia potencial gravitacional depende de:</strong><br>
+                a) Apenas da massa<br>
+                b) Apenas da altura<br>
+                c) Da massa, altura e gravidade<br>
+                d) Da velocidade</p>
+
+                <p><strong>5. Quando uma mola é comprimida, a energia potencial elástica:</strong><br>
+                a) Diminui<br>
+                b) Aumenta<br>
+                c) Permanece constante<br>
+                d) Torna-se negativa</p>
+                
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Respostas Corretas</button>
+                <div class="exercise-solution">
+                    <h5>Respostas Corretas:</h5>
+                    <p><strong>1.</strong> b) Joule (J)</p>
+                    <p><strong>2.</strong> c) Nulo</p>
+                    <p><strong>3.</strong> b) W_total = ΔEc</p>
+                    <p><strong>4.</strong> c) Da massa, altura e gravidade</p>
+                    <p><strong>5.</strong> b) Aumenta</p>
+                </div>
+            </div>
+
+            <div class="exercise">
+                <h4>📌 Teste 2: Problema de Síntese</h4>
+                <p>Um elevador de 500 kg sobe 20 m em 10 segundos com velocidade constante. Calcule:</p>
+                <ul>
+                    <li>a) O trabalho realizado pelo motor</li>
+                    <li>b) A potência desenvolvida</li>
+                    <li>c) A energia potencial adquirida</li>
+                </ul>
+                <p><strong>Dados:</strong> g = 10 m/s²</p>
+                <button class="toggle-solution" onclick="toggleSolution(this)">Ver Solução</button>
+                <div class="exercise-solution">
+                    <h5>Solução:</h5>
+                    <p><strong>a) Trabalho realizado:</strong><br>
+                    Como a velocidade é constante, não há variação de energia cinética.<br>
+                    W = Ep = m × g × h<br>
+                    W = 500 × 10 × 20<br>
+                    W = 100,000 J = 100 kJ</p>
+                    
+                    <p><strong>b) Potência:</strong><br>
+                    P = W / t<br>
+                    P = 100,000 / 10<br>
+                    P = 10,000 W = 10 kW</p>
+                    
+                    <p><strong>c) Energia potencial adquirida:</strong><br>
+                    Ep = m × g × h<br>
+                    Ep = 500 × 10 × 20<br>
+                    Ep = 100,000 J = 100 kJ</p>
+                </div>
+            </div>
+
+            <h2>Dicas de Preparação para Testes</h2>
+            <div class="info-box">
+                <h4>💡 Estratégias Importantes:</h4>
+                <ul>
+                    <li><strong>Compreenda os conceitos:</strong> Não decore fórmulas, entenda o que significam</li>
+                    <li><strong>Identifique o tipo de problema:</strong> É sobre energia? Trabalho? Conservação?</li>
+                    <li><strong>Desenhe diagramas:</strong> Visualizar o problema ajuda a compreender</li>
+                    <li><strong>Verifique as unidades:</strong> Certifique-se de que as unidades estão corretas</li>
+                    <li><strong>Use a conservação de energia:</strong> Muitos problemas se resolvem com este princípio</li>
+                    <li><strong>Revise os sinais:</strong> Trabalho positivo vs. negativo é crucial</li>
+                    <li><strong>Pratique regularmente:</strong> Resolva muitos exercícios antes do teste</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checklist">
+            <h2>✓ Checklist de Preparação - Módulo 4</h2>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Resolvi todos os exercícios de nível fácil</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Resolvi todos os exercícios de nível médio</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Resolvi todos os exercícios de nível difícil</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Compreendo como integrar os conceitos dos 3 módulos</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Consigo resolver problemas com múltiplas etapas</label>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <input type="checkbox">
+                <label>Estou pronto para o teste</label>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <h2>📊 Progresso do Módulo 4</h2>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">0% Completo</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSolution(button) {
+            const solution = button.nextElementSibling;
+            solution.classList.toggle('show');
+            if (solution.classList.contains('show')) {
+                button.textContent = 'Esconder Solução';
+            } else {
+                button.textContent = 'Ver Solução';
+            }
+        }
+
+        function toggleCheck(element) {
+            element.classList.toggle('completed');
+            updateProgress();
+            saveProgress();
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const checked = document.querySelectorAll('.checklist-item input:checked').length;
+            const percentage = Math.round((checked / checkboxes.length) * 100);
+            
+            document.querySelector('.progress-fill').style.width = percentage + '%';
+            document.querySelector('.progress-text').textContent = percentage + '% Completo';
+        }
+
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input');
+            const progress = Array.from(checkboxes).map(cb => cb.checked);
+            localStorage.setItem('module4Progress', JSON.stringify(progress));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('module4Progress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.checklist-item input');
+                checkboxes.forEach((cb, index) => {
+                    if (progress[index]) {
+                        cb.checked = true;
+                        cb.parentElement.classList.add('completed');
+                    }
+                });
+                updateProgress();
+            }
+        }
+
+        window.addEventListener('load', loadProgress);
+    </script>
+</body>
+</html>
